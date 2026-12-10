@@ -32,8 +32,8 @@ jobs:
     - name: Grant Execute Permission for Gradlew
       run: chmod +x gradlew
 
-    - name: Test, lint, and build
-      run: ./gradlew test lintFossDebug assembleFossDebug
+    - name: Leftover guard, tests, lint, and build
+      run: ./check.sh
 
   # Single check for branch protection: passes only when every job above passed
   # (or was skipped on purpose). The "main protection" ruleset requires it.
