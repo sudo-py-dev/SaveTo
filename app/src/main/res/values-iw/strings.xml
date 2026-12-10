@@ -6,6 +6,7 @@
     <string name="saved_successfully">נשמר בהצלחה</string>
     <string name="saved_n_files">%1$d קבצים נשמרו בהצלחה</string>
 
+    <string name="preparing_file">מכין את הקובץ…</string>
     <string name="saving">שומר…</string>
 
     <string name="error_title">שגיאה</string>
@@ -30,4 +31,7 @@
     <string name="default_filename">קובץ_משותף</string>
     <string name="default_text_filename">טקסט_משותף.txt</string>
     <string name="unknown_file">קובץ לא ידוע</string>
+    <string name="error_invalid_share">לא ניתן לקרוא את התוכן ששותף.</string>
+    <string name="error_save_interrupted">השמירה הופסקה. כדי לנסות שוב, יש לשתף את התוכן מחדש.</string>
+    <string name="error_open_picker">לא ניתן לפתוח את בורר הקבצים: %1$s</string>
 </resources>

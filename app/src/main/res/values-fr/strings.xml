@@ -6,6 +6,7 @@
     <string name="saved_successfully">Sauvegardé avec succès</string>
     <string name="saved_n_files">%1$d fichiers sauvegardés avec succès</string>
 
+    <string name="preparing_file">Préparation du fichier…</string>
     <string name="saving">Sauvegarde…</string>
 
     <string name="error_title">Erreur</string>
@@ -30,4 +31,7 @@
     <string name="default_filename">fichier_partagé</string>
     <string name="default_text_filename">texte_partagé.txt</string>
     <string name="unknown_file">Fichier inconnu</string>
+    <string name="error_invalid_share">Impossible de lire le contenu partagé.</string>
+    <string name="error_save_interrupted">L’enregistrement a été interrompu. Partagez de nouveau le contenu pour réessayer.</string>
+    <string name="error_open_picker">Impossible d’ouvrir le sélecteur de fichiers : %1$s</string>
 </resources>
