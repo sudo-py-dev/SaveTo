@@ -44,7 +44,7 @@ To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Build and test
 
-Use JDK 17 and Android SDK 36. SaveTo supports Android 6.0 (API 23) and later and targets Android 16 (API 36).
+Use JDK 17 and Android SDK 37. SaveTo supports Android 6.0 (API 23) and later and targets Android 17 (API 37).
 
 ```sh
 ./check.sh                        # Same checks as CI: guard, tests, lint, debug build

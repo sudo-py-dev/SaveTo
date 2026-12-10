@@ -3,7 +3,7 @@
 ## Requirements
 
 - JDK 17
-- Android SDK 36 (compile and target SDK). The app supports Android 6.0 (API 23) and later.
+- Android SDK 37 (compile and target SDK). The app supports Android 6.0 (API 23) and later.
 
 ## Check before you push
 

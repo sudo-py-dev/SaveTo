@@ -8,6 +8,7 @@
 
 ### Changed
 
+- Target Android 17 (API 37).
 - App data is excluded from Android backups (SaveTo stores nothing worth backing up).
 - GitHub releases run the full checks first and include a SHA-256 checksum for the APK.
 
