@@ -4,7 +4,10 @@
 
     <string name="save_cancelled">Save cancelled</string>
     <string name="saved_successfully">Saved successfully</string>
-    <string name="saved_n_files">Saved %1$d files successfully</string>
+    <plurals name="saved_n_files">
+        <item quantity="one">Saved %1$d file successfully</item>
+        <item quantity="other">Saved %1$d files successfully</item>
+    </plurals>
 
     <string name="preparing_file">Preparing file…</string>
     <string name="saving">Saving…</string>
@@ -17,21 +20,16 @@
     <string name="error_files_list_missing">Original files list is missing.</string>
     <string name="error_no_content">No content shared.</string>
     <string name="error_no_files">No files shared.</string>
-    <string name="error_permission_denied">Cannot access the shared file. Permission denied.</string>
-    <string name="error_read_metadata">Failed to read shared file metadata:\n%1$s</string>
-    <string name="error_process_text">Failed to process shared text:\n%1$s</string>
     <string name="error_save_file">Failed to save file:\n%1$s</string>
     <string name="error_unsupported_action">Unsupported action: %1$s</string>
-    <string name="error_create_file">Could not create file: %1$s</string>
-    <string name="error_open_input">Could not open input stream for %1$s</string>
-    <string name="error_open_output">Could not open output stream for %1$s</string>
-    <string name="error_unknown_io">Unknown I/O error</string>
-    <string name="error_saved_partial">Saved %1$d / %2$d files.\n\nErrors:\n%3$s</string>
+    <plurals name="error_saved_partial">
+        <item quantity="one">Saved %1$d / %2$d file.\n\nErrors:\n%3$s</item>
+        <item quantity="other">Saved %1$d / %2$d files.\n\nErrors:\n%3$s</item>
+    </plurals>
 
-    <string name="default_filename">shared_file</string>
     <string name="default_text_filename">shared_text.txt</string>
-    <string name="unknown_file">Unknown file</string>
     <string name="error_invalid_share">Could not read the shared content.</string>
-    <string name="error_save_interrupted">The save was interrupted. Share the content again to retry.</string>
+    <string name="error_save_interrupted">The save was interrupted. Check the destination for an incomplete file before sharing the content again.</string>
+    <string name="error_incomplete_output">The provider could not remove an incomplete file. Check the destination before trying again.</string>
     <string name="error_open_picker">Could not open the file picker: %1$s</string>
 </resources>

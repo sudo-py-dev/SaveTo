@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">حفظ إلى</string>
+
+    <string name="save_cancelled">أُلغي الحفظ</string>
+    <string name="saved_successfully">تم الحفظ بنجاح</string>
+    <plurals name="saved_n_files">
+        <item quantity="zero">عدد الملفات التي حُفظت بنجاح: %1$d</item>
+        <item quantity="one">عدد الملفات التي حُفظت بنجاح: %1$d</item>
+        <item quantity="two">حُفظ ملفان بنجاح (%1$d)</item>
+        <item quantity="few">حُفظت %1$d ملفات بنجاح</item>
+        <item quantity="many">حُفظ %1$d ملفًا بنجاح</item>
+        <item quantity="other">عدد الملفات التي حُفظت بنجاح: %1$d</item>
+    </plurals>
+
+    <string name="preparing_file">جارٍ تجهيز الملف…</string>
+    <string name="saving">جارٍ الحفظ…</string>
+
+    <string name="error_title">خطأ</string>
+    <string name="ok">حسنًا</string>
+
+    <string name="error_intent_empty">تعذّر فتح طلب المشاركة.</string>
+    <string name="error_file_path_missing">الملف الأصلي غير متاح.</string>
+    <string name="error_files_list_missing">قائمة الملفات الأصلية غير متاحة.</string>
+    <string name="error_no_content">لم تتم مشاركة أي محتوى.</string>
+    <string name="error_no_files">لم تتم مشاركة أي ملفات.</string>
+    <string name="error_save_file">تعذّر حفظ الملف:\n%1$s</string>
+    <string name="error_unsupported_action">الإجراء غير مدعوم: %1$s</string>
+    <plurals name="error_saved_partial">
+        <item quantity="zero">عدد الملفات المحفوظة: %1$d من %2$d.\n\nالأخطاء:\n%3$s</item>
+        <item quantity="one">عدد الملفات المحفوظة: %1$d من %2$d.\n\nالأخطاء:\n%3$s</item>
+        <item quantity="two">عدد الملفات المحفوظة: %1$d من %2$d.\n\nالأخطاء:\n%3$s</item>
+        <item quantity="few">عدد الملفات المحفوظة: %1$d من %2$d.\n\nالأخطاء:\n%3$s</item>
+        <item quantity="many">عدد الملفات المحفوظة: %1$d من %2$d.\n\nالأخطاء:\n%3$s</item>
+        <item quantity="other">عدد الملفات المحفوظة: %1$d من %2$d.\n\nالأخطاء:\n%3$s</item>
+    </plurals>
+
+    <string name="default_text_filename">النص_المشترك.txt</string>
+    <string name="error_invalid_share">تعذّرت قراءة المحتوى المشترك.</string>
+    <string name="error_save_interrupted">توقّف الحفظ. تحقّق من وجود ملف غير مكتمل في الوجهة قبل مشاركة المحتوى مجددًا.</string>
+    <string name="error_incomplete_output">تعذّر على موفّر التخزين حذف ملف غير مكتمل. تحقّق من الوجهة قبل إعادة المحاولة.</string>
+    <string name="error_open_picker">تعذّر فتح أداة اختيار الملفات: %1$s</string>
+</resources>

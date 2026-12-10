@@ -4,7 +4,11 @@
 
     <string name="save_cancelled">השמירה בוטלה</string>
     <string name="saved_successfully">נשמר בהצלחה</string>
-    <string name="saved_n_files">%1$d קבצים נשמרו בהצלחה</string>
+    <plurals name="saved_n_files">
+        <item quantity="one">%1$d קובץ נשמר בהצלחה</item>
+        <item quantity="two">%1$d קבצים נשמרו בהצלחה</item>
+        <item quantity="other">%1$d קבצים נשמרו בהצלחה</item>
+    </plurals>
 
     <string name="preparing_file">מכין את הקובץ…</string>
     <string name="saving">שומר…</string>
@@ -17,21 +21,17 @@
     <string name="error_files_list_missing">רשימת הקבצים המקורית חסרה.</string>
     <string name="error_no_content">לא שותף תוכן.</string>
     <string name="error_no_files">לא שותפו קבצים.</string>
-    <string name="error_permission_denied">אין גישה לקובץ המשותף. הגישה נדחתה.</string>
-    <string name="error_read_metadata">קריאת מידע הקובץ נכשלה:\n%1$s</string>
-    <string name="error_process_text">עיבוד הטקסט המשותף נכשל:\n%1$s</string>
     <string name="error_save_file">שמירת הקובץ נכשלה:\n%1$s</string>
     <string name="error_unsupported_action">פעולה לא נתמכת: %1$s</string>
-    <string name="error_create_file">לא ניתן ליצור קובץ: %1$s</string>
-    <string name="error_open_input">לא ניתן לפתוח זרם קלט עבור %1$s</string>
-    <string name="error_open_output">לא ניתן לפתוח זרם פלט עבור %1$s</string>
-    <string name="error_unknown_io">שגיאת קלט/פלט לא ידועה</string>
-    <string name="error_saved_partial">נשמרו %1$d מתוך %2$d קבצים.\n\nשגיאות:\n%3$s</string>
+    <plurals name="error_saved_partial">
+        <item quantity="one">נשמרו %1$d מתוך %2$d קבצים.\n\nשגיאות:\n%3$s</item>
+        <item quantity="two">נשמרו %1$d מתוך %2$d קבצים.\n\nשגיאות:\n%3$s</item>
+        <item quantity="other">נשמרו %1$d מתוך %2$d קבצים.\n\nשגיאות:\n%3$s</item>
+    </plurals>
 
-    <string name="default_filename">קובץ_משותף</string>
     <string name="default_text_filename">טקסט_משותף.txt</string>
-    <string name="unknown_file">קובץ לא ידוע</string>
     <string name="error_invalid_share">לא ניתן לקרוא את התוכן ששותף.</string>
-    <string name="error_save_interrupted">השמירה הופסקה. כדי לנסות שוב, יש לשתף את התוכן מחדש.</string>
+    <string name="error_save_interrupted">השמירה הופסקה. יש לבדוק אם נותר קובץ חלקי ביעד לפני שמשתפים את התוכן שוב.</string>
+    <string name="error_incomplete_output">ספק האחסון לא הצליח למחוק קובץ חלקי. יש לבדוק את תיקיית היעד לפני שמנסים שוב.</string>
     <string name="error_open_picker">לא ניתן לפתוח את בורר הקבצים: %1$s</string>
 </resources>

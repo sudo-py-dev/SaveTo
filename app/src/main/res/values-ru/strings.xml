@@ -4,7 +4,12 @@
 
     <string name="save_cancelled">Сохранение отменено</string>
     <string name="saved_successfully">Сохранено успешно</string>
-    <string name="saved_n_files">Сохранено файлов: %1$d</string>
+    <plurals name="saved_n_files">
+        <item quantity="one">Успешно сохранён %1$d файл</item>
+        <item quantity="few">Успешно сохранено %1$d файла</item>
+        <item quantity="many">Успешно сохранено %1$d файлов</item>
+        <item quantity="other">Успешно сохранено %1$d файлов</item>
+    </plurals>
 
     <string name="preparing_file">Подготовка файла…</string>
     <string name="saving">Сохранение…</string>
@@ -17,21 +22,18 @@
     <string name="error_files_list_missing">Список исходных файлов отсутствует.</string>
     <string name="error_no_content">Нет содержимого для сохранения.</string>
     <string name="error_no_files">Нет файлов для сохранения.</string>
-    <string name="error_permission_denied">Нет доступа к файлу. Доступ запрещён.</string>
-    <string name="error_read_metadata">Не удалось прочитать метаданные файла:\n%1$s</string>
-    <string name="error_process_text">Не удалось обработать текст:\n%1$s</string>
     <string name="error_save_file">Не удалось сохранить файл:\n%1$s</string>
     <string name="error_unsupported_action">Неподдерживаемое действие: %1$s</string>
-    <string name="error_create_file">Не удалось создать файл: %1$s</string>
-    <string name="error_open_input">Не удалось открыть входной поток для %1$s</string>
-    <string name="error_open_output">Не удалось открыть выходной поток для %1$s</string>
-    <string name="error_unknown_io">Неизвестная ошибка ввода-вывода</string>
-    <string name="error_saved_partial">Сохранено %1$d из %2$d файлов.\n\nОшибки:\n%3$s</string>
+    <plurals name="error_saved_partial">
+        <item quantity="one">Сохранено %1$d из %2$d файлов.\n\nОшибки:\n%3$s</item>
+        <item quantity="few">Сохранено %1$d из %2$d файлов.\n\nОшибки:\n%3$s</item>
+        <item quantity="many">Сохранено %1$d из %2$d файлов.\n\nОшибки:\n%3$s</item>
+        <item quantity="other">Сохранено %1$d из %2$d файлов.\n\nОшибки:\n%3$s</item>
+    </plurals>
 
-    <string name="default_filename">общий_файл</string>
     <string name="default_text_filename">общий_текст.txt</string>
-    <string name="unknown_file">Неизвестный файл</string>
     <string name="error_invalid_share">Не удалось прочитать полученные данные.</string>
-    <string name="error_save_interrupted">Сохранение прервано. Поделитесь данными ещё раз, чтобы повторить попытку.</string>
+    <string name="error_save_interrupted">Сохранение прервано. Проверьте, остался ли неполный файл в папке назначения, прежде чем делиться данными снова.</string>
+    <string name="error_incomplete_output">Не удалось удалить неполный файл. Проверьте папку назначения перед повторной попыткой.</string>
     <string name="error_open_picker">Не удалось открыть окно выбора файла: %1$s</string>
 </resources>

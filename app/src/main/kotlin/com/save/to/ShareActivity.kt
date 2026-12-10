@@ -32,6 +32,7 @@ class ShareActivity : ComponentActivity() {
     private var preparing = false
     private var progressDialog: AlertDialog? = null
     private var errorDialog: AlertDialog? = null
+    private var errorMessage: String? = null
 
     class CreateDocumentContract : ActivityResultContract<Pair<String, String>, Uri?>() {
         override fun createIntent(context: Context, input: Pair<String, String>): Intent {
@@ -79,6 +80,10 @@ class ShareActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         pickerLaunched = savedInstanceState?.getBoolean(KEY_PICKER_LAUNCHED) == true
         saveStarted = savedInstanceState?.getBoolean(KEY_SAVE_STARTED) == true
+        savedInstanceState?.getString(KEY_ERROR_MESSAGE)?.let {
+            showErrorDialog(it)
+            return
+        }
         // The Activity retains its original share Intent. Don't duplicate potentially large extras in saved state.
         request = try {
             parseShare(intent)
@@ -100,6 +105,7 @@ class ShareActivity : ComponentActivity() {
         super.onSaveInstanceState(outState)
         outState.putBoolean(KEY_PICKER_LAUNCHED, pickerLaunched)
         outState.putBoolean(KEY_SAVE_STARTED, saveStarted)
+        outState.putString(KEY_ERROR_MESSAGE, errorMessage)
     }
 
     override fun onDestroy() {
@@ -119,11 +125,11 @@ class ShareActivity : ComponentActivity() {
                 val clip = intent.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)
                 val uri = streamExtra(intent) ?: clip?.uri
                 if (uri != null) {
-                    SaveViewModel.requireContentUri(uri)
+                    viewModel.requireContentUri(uri)
                     ShareRequest.File(uri)
                 } else {
                     val text = (intent.getCharSequenceExtra(Intent.EXTRA_TEXT) ?: clip?.text)?.toString()
-                    if (!text.isNullOrBlank()) ShareRequest.Text(text) else {
+                    if (!text.isNullOrEmpty()) ShareRequest.Text(text) else {
                         showErrorDialog(getString(R.string.error_no_content))
                         null
                     }
@@ -133,7 +139,10 @@ class ShareActivity : ComponentActivity() {
                 val uris = streamsExtra(intent)?.takeIf { it.isNotEmpty() } ?: intent.clipData?.let { clip ->
                     (0 until clip.itemCount).map { requireNotNull(clip.getItemAt(it).uri) }
                 }
-                if (!uris.isNullOrEmpty()) ShareRequest.Files(uris) else {
+                if (!uris.isNullOrEmpty()) {
+                    uris.forEach(viewModel::requireContentUri)
+                    ShareRequest.Files(uris)
+                } else {
                     showErrorDialog(getString(R.string.error_no_files))
                     null
                 }
@@ -187,7 +196,7 @@ class ShareActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
                     when (state) {
-                        SaveViewModel.State.Idle -> dismissProgress()
+                        SaveViewModel.State.Idle -> if (!preparing) dismissProgress()
                         SaveViewModel.State.Saving -> showProgress()
                         is SaveViewModel.State.Complete -> handleComplete(state)
                     }
@@ -203,15 +212,22 @@ class ShareActivity : ComponentActivity() {
             val message = if (result.totalCount == 1) {
                 getString(R.string.saved_successfully)
             } else {
-                getString(R.string.saved_n_files, result.copiedCount)
+                resources.getQuantityString(R.plurals.saved_n_files, result.copiedCount, result.copiedCount)
             }
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
             finish()
-        } else if (result.totalCount == 1) {
-            showErrorDialog(getString(R.string.error_save_file, result.errors.first()))
         } else {
-            showErrorDialog(getString(R.string.error_saved_partial, result.copiedCount, result.totalCount,
-                result.errors.joinToString("\n")))
+            val message = if (result.totalCount == 1) {
+                getString(R.string.error_save_file, result.errors.first())
+            } else {
+                resources.getQuantityString(R.plurals.error_saved_partial, result.totalCount,
+                    result.copiedCount, result.totalCount, result.errors.joinToString("\n"))
+            }
+            showErrorDialog(if (result.incompleteOutput) {
+                "$message\n\n${getString(R.string.error_incomplete_output)}"
+            } else {
+                message
+            })
         }
     }
 
@@ -243,6 +259,7 @@ class ShareActivity : ComponentActivity() {
 
     private fun showErrorDialog(message: String) {
         if (isFinishing || isDestroyed || errorDialog?.isShowing == true) return
+        errorMessage = message
         errorDialog = AlertDialog.Builder(this)
             .setTitle(R.string.error_title)
             .setMessage(message)
@@ -277,5 +294,6 @@ class ShareActivity : ComponentActivity() {
     companion object {
         private const val KEY_PICKER_LAUNCHED = "picker_launched"
         private const val KEY_SAVE_STARTED = "save_started"
+        private const val KEY_ERROR_MESSAGE = "error_message"
     }
 }
