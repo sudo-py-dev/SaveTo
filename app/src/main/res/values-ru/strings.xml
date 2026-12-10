@@ -6,6 +6,7 @@
     <string name="saved_successfully">Сохранено успешно</string>
     <string name="saved_n_files">Сохранено файлов: %1$d</string>
 
+    <string name="preparing_file">Подготовка файла…</string>
     <string name="saving">Сохранение…</string>
 
     <string name="error_title">Ошибка</string>
@@ -30,4 +31,7 @@
     <string name="default_filename">общий_файл</string>
     <string name="default_text_filename">общий_текст.txt</string>
     <string name="unknown_file">Неизвестный файл</string>
+    <string name="error_invalid_share">Не удалось прочитать полученные данные.</string>
+    <string name="error_save_interrupted">Сохранение прервано. Поделитесь данными ещё раз, чтобы повторить попытку.</string>
+    <string name="error_open_picker">Не удалось открыть окно выбора файла: %1$s</string>
 </resources>

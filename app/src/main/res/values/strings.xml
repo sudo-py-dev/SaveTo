@@ -6,6 +6,7 @@
     <string name="saved_successfully">Saved successfully</string>
     <string name="saved_n_files">Saved %1$d files successfully</string>
 
+    <string name="preparing_file">Preparing file…</string>
     <string name="saving">Saving…</string>
 
     <string name="error_title">Error</string>
@@ -30,4 +31,7 @@
     <string name="default_filename">shared_file</string>
     <string name="default_text_filename">shared_text.txt</string>
     <string name="unknown_file">Unknown file</string>
+    <string name="error_invalid_share">Could not read the shared content.</string>
+    <string name="error_save_interrupted">The save was interrupted. Share the content again to retry.</string>
+    <string name="error_open_picker">Could not open the file picker: %1$s</string>
 </resources>
