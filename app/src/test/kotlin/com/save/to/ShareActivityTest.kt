@@ -8,6 +8,7 @@ import android.content.Intent
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.OpenableColumns
@@ -17,6 +18,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
@@ -24,6 +26,7 @@ import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowActivity
 import org.robolectric.shadows.ShadowContentResolver
 import java.io.ByteArrayOutputStream
+import java.io.OutputStream
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
@@ -124,6 +127,97 @@ class ShareActivityTest {
             shadowOf(Looper.getMainLooper()).idle()
             assertNull(shadowOf(controller.get()).peekNextStartedActivityForResult())
             assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing)
+        }
+    }
+
+    @Test
+    fun appOwnedProviderIsRejectedBeforeOpeningThePicker() {
+        val appPackage = RuntimeEnvironment.getApplication().packageName
+        val uri = Uri.parse("content://$appPackage.androidx-startup/sample")
+        val intent = Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uri)
+        Robolectric.buildActivity(ShareActivity::class.java, intent).setup().use { controller ->
+            val activity = controller.get()
+            assertNull(shadowOf(activity).peekNextStartedActivityForResult())
+            assertEquals(activity.getString(R.string.error_invalid_share),
+                shadowOf(ShadowAlertDialog.getLatestAlertDialog()).message)
+        }
+    }
+
+    @Test
+    fun clipDataOnlyBatchOpensTheFolderPicker() {
+        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+            type = "text/plain"
+            clipData = ClipData.newRawUri("first", Uri.parse("content://example.test/one")).apply {
+                addItem(ClipData.Item(Uri.parse("content://example.test/two")))
+            }
+        }
+        Robolectric.buildActivity(ShareActivity::class.java, intent).setup().use { controller ->
+            assertEquals(Intent.ACTION_OPEN_DOCUMENT_TREE, waitForPicker(controller.get()).intent.action)
+        }
+    }
+
+    @Test
+    fun allBatchSourcesAreValidatedBeforeOpeningTheFolderPicker() {
+        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+            type = "text/plain"
+            putParcelableArrayListExtra(Intent.EXTRA_STREAM, arrayListOf(
+                Uri.parse("content://example.test/one"),
+                Uri.parse("https://example.invalid/two")
+            ))
+        }
+        Robolectric.buildActivity(ShareActivity::class.java, intent).setup().use { controller ->
+            shadowOf(Looper.getMainLooper()).idle()
+            assertNull(shadowOf(controller.get()).peekNextStartedActivityForResult())
+            assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing)
+        }
+    }
+
+    @Test
+    fun restoredActivityReportsInterruptedSaveWithAFreshViewModel() {
+        val share = textShare("In progress")
+        val destination = Uri.parse("content://test.documents/interrupted")
+        val writeEntered = CountDownLatch(1)
+        val releaseWrite = CountDownLatch(1)
+        val savedState = Bundle()
+        Robolectric.buildActivity(ShareActivity::class.java, share).setup().use { controller ->
+            val activity = controller.get()
+            shadowOf(activity.contentResolver).registerOutputStream(destination, object : OutputStream() {
+                override fun write(value: Int) {
+                    writeEntered.countDown()
+                    check(releaseWrite.await(5, TimeUnit.SECONDS))
+                }
+            })
+            val picker = waitForPicker(activity)
+            try {
+                assertTrue(activity.activityResultRegistry.dispatchResult(picker.requestCode, Activity.RESULT_OK,
+                    Intent().setData(destination)))
+                assertTrue(writeEntered.await(5, TimeUnit.SECONDS))
+                controller.saveInstanceState(savedState)
+            } finally {
+                releaseWrite.countDown()
+            }
+        }
+        Robolectric.buildActivity(ShareActivity::class.java, share).setup(savedState).use { controller ->
+            assertNull(shadowOf(controller.get()).peekNextStartedActivityForResult())
+            val dialog = ShadowAlertDialog.getLatestAlertDialog()
+            assertTrue(dialog.isShowing)
+            assertEquals(controller.get().getString(R.string.error_save_interrupted), shadowOf(dialog).message)
+        }
+    }
+
+    @Test
+    fun whitespaceOnlyTextIsSavedVerbatim() {
+        val text = " \t\n"
+        val destination = Uri.parse("content://test.documents/whitespace")
+        val output = ByteArrayOutputStream()
+        Robolectric.buildActivity(ShareActivity::class.java, textShare(text)).setup().use { controller ->
+            val activity = controller.get()
+            shadowOf(activity.contentResolver).registerOutputStream(destination, output)
+            val picker = waitForPicker(activity)
+            assertTrue(activity.activityResultRegistry.dispatchResult(picker.requestCode, Activity.RESULT_OK,
+                Intent().setData(destination)))
+            pumpMainUntil { activity.isFinishing }
+            assertArrayEquals(text.toByteArray(Charsets.UTF_8), output.toByteArray())
         }
     }
 

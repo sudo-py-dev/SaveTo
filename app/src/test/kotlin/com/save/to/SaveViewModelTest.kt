@@ -110,7 +110,7 @@ class SaveViewModelTest {
         every { contentResolver.openInputStream(sourceUri) } throws IOException("Disk Full")
         
         // Mock ViewModel's own deleteDocument method
-        every { viewModel.deleteDocument(contentResolver, destUri) } just Runs
+        every { viewModel.deleteDocument(contentResolver, destUri) } returns true
 
         viewModel.saveSingleFile(sourceUri, destUri)
 
@@ -122,6 +122,39 @@ class SaveViewModelTest {
         assertEquals("Disk Full", completeState.errors.first())
 
         verify { viewModel.deleteDocument(contentResolver, destUri) }
+    }
+
+    @Test
+    fun failedCopyFlagsIncompleteOutputWhenProviderDeclinesDeletion() = runBlocking {
+        val source = Uri.parse("content://source/document/one")
+        val destination = Uri.parse("content://target/document/two")
+        every { contentResolver.openInputStream(source) } returns ByteArrayInputStream(byteArrayOf(1))
+        every { contentResolver.openOutputStream(destination, "w") } returns object : OutputStream() {
+            override fun write(value: Int) = throw IOException("Destination full")
+        }
+        every { viewModel.deleteDocument(contentResolver, destination) } returns false
+
+        viewModel.saveSingleFile(source, destination)
+
+        val result = awaitCompletion(viewModel)
+        assertEquals(0, result.copiedCount)
+        assertEquals(listOf("Destination full"), result.errors)
+        assertTrue(result.incompleteOutput)
+        verify(exactly = 1) { viewModel.deleteDocument(contentResolver, destination) }
+    }
+
+    @Test
+    fun identicalSourceAndDestinationDoesNotOpenOrDeleteTheSource() = runBlocking {
+        val document = Uri.parse("content://test.documents/document/source")
+
+        viewModel.saveSingleFile(document, document)
+
+        val result = awaitCompletion(viewModel)
+        assertEquals(0, result.copiedCount)
+        assertEquals(1, result.errors.size)
+        assertFalse(result.incompleteOutput)
+        verify(exactly = 0) { contentResolver.openOutputStream(any(), any()) }
+        verify(exactly = 0) { viewModel.deleteDocument(contentResolver, any()) }
     }
 
     @Test
@@ -182,7 +215,7 @@ class SaveViewModelTest {
             override fun close() { closes.incrementAndGet() }
         }
         every { contentResolver.openOutputStream(destination, "w") } returns null
-        every { viewModel.deleteDocument(contentResolver, destination) } just Runs
+        every { viewModel.deleteDocument(contentResolver, destination) } returns true
 
         viewModel.saveSingleFile(source, destination)
 
@@ -214,7 +247,7 @@ class SaveViewModelTest {
             every { contentResolver.getType(sources[i]) } returns "application/octet-stream"
             stubName(sources[i], "file$i")
         }
-        every { viewModel.deleteDocument(contentResolver, any()) } just Runs
+        every { viewModel.deleteDocument(contentResolver, any()) } returns true
 
         viewModel.saveMultipleFiles(sources, tree)
 
@@ -299,7 +332,10 @@ class SaveViewModelTest {
             }
             override fun close() { closes.incrementAndGet() }
         }
-        every { viewModel.deleteDocument(contentResolver, destination) } answers { deleted.countDown() }
+        every { viewModel.deleteDocument(contentResolver, destination) } answers {
+            deleted.countDown()
+            true
+        }
         viewModel.saveSingleFile(source, destination)
         try {
             assertTrue(entered.await(5, TimeUnit.SECONDS))

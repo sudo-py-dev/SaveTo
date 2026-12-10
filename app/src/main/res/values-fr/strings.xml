@@ -4,7 +4,11 @@
 
     <string name="save_cancelled">Sauvegarde annulée</string>
     <string name="saved_successfully">Sauvegardé avec succès</string>
-    <string name="saved_n_files">%1$d fichiers sauvegardés avec succès</string>
+    <plurals name="saved_n_files">
+        <item quantity="one">%1$d fichier sauvegardé avec succès</item>
+        <item quantity="many">Nombre de fichiers sauvegardés : %1$d</item>
+        <item quantity="other">%1$d fichiers sauvegardés avec succès</item>
+    </plurals>
 
     <string name="preparing_file">Préparation du fichier…</string>
     <string name="saving">Sauvegarde…</string>
@@ -17,21 +21,17 @@
     <string name="error_files_list_missing">La liste des fichiers d\'origine est manquante.</string>
     <string name="error_no_content">Aucun contenu partagé.</string>
     <string name="error_no_files">Aucun fichier partagé.</string>
-    <string name="error_permission_denied">Impossible d\'accéder au fichier partagé. Permission refusée.</string>
-    <string name="error_read_metadata">Échec de lecture des métadonnées du fichier :\n%1$s</string>
-    <string name="error_process_text">Échec du traitement du texte partagé :\n%1$s</string>
     <string name="error_save_file">Échec de la sauvegarde du fichier :\n%1$s</string>
     <string name="error_unsupported_action">Action non prise en charge : %1$s</string>
-    <string name="error_create_file">Impossible de créer le fichier : %1$s</string>
-    <string name="error_open_input">Impossible d\'ouvrir le flux d\'entrée pour %1$s</string>
-    <string name="error_open_output">Impossible d\'ouvrir le flux de sortie pour %1$s</string>
-    <string name="error_unknown_io">Erreur d\'E/S inconnue</string>
-    <string name="error_saved_partial">%1$d sur %2$d fichiers sauvegardés.\n\nErreurs :\n%3$s</string>
+    <plurals name="error_saved_partial">
+        <item quantity="one">%1$d fichier sauvegardé sur %2$d.\n\nErreurs :\n%3$s</item>
+        <item quantity="many">Fichiers sauvegardés : %1$d sur %2$d.\n\nErreurs :\n%3$s</item>
+        <item quantity="other">%1$d sur %2$d fichiers sauvegardés.\n\nErreurs :\n%3$s</item>
+    </plurals>
 
-    <string name="default_filename">fichier_partagé</string>
     <string name="default_text_filename">texte_partagé.txt</string>
-    <string name="unknown_file">Fichier inconnu</string>
     <string name="error_invalid_share">Impossible de lire le contenu partagé.</string>
-    <string name="error_save_interrupted">L’enregistrement a été interrompu. Partagez de nouveau le contenu pour réessayer.</string>
+    <string name="error_save_interrupted">L’enregistrement a été interrompu. Vérifiez si la destination contient un fichier incomplet avant de partager à nouveau le contenu.</string>
+    <string name="error_incomplete_output">Le fournisseur n’a pas pu supprimer un fichier incomplet. Vérifiez la destination avant de réessayer.</string>
     <string name="error_open_picker">Impossible d’ouvrir le sélecteur de fichiers : %1$s</string>
 </resources>
