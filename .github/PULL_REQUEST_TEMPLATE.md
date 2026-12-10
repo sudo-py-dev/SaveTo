@@ -1,20 +1,15 @@
-## Description
-Please describe the changes in this pull request and the problem they solve.
+## Problem
 
-## Related Issues
-Closes # (issue number)
+What is wrong or missing, and who it affects. Link the issue if there is one (`Closes #123`).
 
-## Type of Change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Code refactoring / Cleanup
-- [ ] Documentation update
+## Fix
 
-## Checklist
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have run unit tests locally and they pass (`./gradlew test`)
-- [ ] I have verified the app builds successfully (`./gradlew assembleDebug`)
-- [ ] I have verified target files work as expected on a real device/emulator
+What changed and why this approach.
+
+## Tests
+
+What you ran and what you saw. At minimum `./check.sh`. Say what was not tested (for example a real device or a third-party file picker).
+
+- [ ] `./check.sh` passes
+- [ ] New strings are in every `values*/strings.xml`
+- [ ] User-visible changes are in `CHANGELOG.md` under `Unreleased`
