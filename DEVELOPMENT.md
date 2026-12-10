@@ -11,7 +11,7 @@
 ./check.sh
 ```
 
-This runs exactly what CI runs: a leftover guard (em dashes, TODO tokens, personal paths, private keys), then `./gradlew test lintFossDebug assembleFossDebug`.
+This runs exactly what CI runs: a leftover guard (em dashes, unfinished-work markers, personal paths, private keys), then `./gradlew test lintFossDebug assembleFossDebug`.
 
 ## Common tasks
 
