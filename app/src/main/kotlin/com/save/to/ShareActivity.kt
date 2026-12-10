@@ -1,3 +1,4 @@
+// Share target: reads the share intent, opens the system picker and shows save progress.
 package com.save.to
 
 import android.app.Activity
@@ -5,15 +6,14 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.os.Parcelable
 import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -268,20 +268,12 @@ class ShareActivity : ComponentActivity() {
             .show()
     }
 
-    @Suppress("DEPRECATION")
-    private fun streamExtra(intent: Intent): Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-    } else {
-        intent.getParcelableExtra<Parcelable>(Intent.EXTRA_STREAM) as? Uri
-    }
+    private fun streamExtra(intent: Intent): Uri? =
+        IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
 
-    @Suppress("DEPRECATION")
     private fun streamsExtra(intent: Intent): List<Uri>? {
-        val items: List<*>? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
-        } else {
-            intent.getParcelableArrayListExtra<Parcelable>(Intent.EXTRA_STREAM)
-        }
+        // Older platforms do not check element types, so check each one here.
+        val items: List<*>? = IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
         return items?.map { requireNotNull(it as? Uri) }
     }
 

@@ -34,24 +34,34 @@ SaveTo appears in the system share menu, not the launcher. The guide below descr
 
 The illustration shows the steps, not a device screenshot. The share menu and file picker can look different depending on your Android version and the app you share from.
 
-You can also share text, including a link sent as text, to save it as a UTF-8 `.txt` file. SaveTo uses Android's system file picker (Storage Access Framework) and does not request broad storage access. See the [privacy policy](PRIVACY_POLICY.md).
+You can also share text, including a link sent as text, to save it as a UTF-8 `.txt` file.
+
+## Privacy and permissions
+
+SaveTo works offline. It does not declare the internet permission, collects no data, and has no ads, analytics or trackers. It requests no storage permission: it reads only the content you share with it and writes only to the location you pick in the system file picker. See the [privacy policy](PRIVACY_POLICY.md).
+
+To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Build and test
 
-Use JDK 17 and Android SDK 36. SaveTo supports Android 6.0 (API 23) and later and targets Android 16 (API 36).
+Use JDK 17 and Android SDK 37. SaveTo supports Android 6.0 (API 23) and later and targets Android 17 (API 37).
 
 ```sh
-./gradlew test                    # Unit and Robolectric tests for both flavors
+./check.sh                        # Same checks as CI: guard, tests, lint, debug build
 ./gradlew assembleFossDebug       # Installable debug APK
 ```
 
-The tests cover activity recreation, a slow share provider, competing text shares, malformed URIs, cancellation, a 250-entry batch, and a 128 MiB streamed copy. Low storage and provider close failures are simulated. A real-device test is still useful for third-party pickers and providers.
+See [DEVELOPMENT.md](DEVELOPMENT.md) for the code map, signed builds and releases.
 
-[ShareActivity](app/src/main/kotlin/com/save/to/ShareActivity.kt) handles the share request and system picker. [SaveViewModel](app/src/main/kotlin/com/save/to/SaveViewModel.kt) streams the copy off the main thread, closes both streams on failure, and attempts to delete incomplete files without discarding successful copies.
+## Contributing
 
-For a signed FOSS build, configure `keystore.properties` locally and run `./gradlew assembleFossRelease`. See the [release workflow](.github/workflows/release.yml) for the required signing properties.
+Bug reports and feature requests are welcome in [GitHub issues](https://github.com/sudo-py-dev/SaveTo/issues). For code changes, open a pull request against `main` after running `./check.sh`.
 
 ## Artwork
 
 - [App icon](graphics/brand/app-icon.svg)
 - Store artwork: [Play Store icon](graphics/store/play-store-icon.png), [English feature graphic](graphics/store/feature-graphic-en.png), [Hebrew feature graphic](graphics/store/feature-graphic-he.png)
+
+## License
+
+[Apache License 2.0](LICENSE)

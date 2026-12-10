@@ -1,3 +1,4 @@
+// Streams shared files and text to the destination the user picked, off the main thread.
 package com.save.to
 
 import android.app.Application

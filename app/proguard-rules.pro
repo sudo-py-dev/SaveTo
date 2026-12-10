@@ -1,4 +1,4 @@
--keep class save.to.com.SaveViewModel {
+-keep class com.save.to.SaveViewModel {
     public <init>(android.app.Application);
 }
 

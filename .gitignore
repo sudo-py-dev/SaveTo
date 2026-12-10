@@ -14,3 +14,11 @@ app/release-key.jks
 *.log
 .DS_Store
 Thumbs.db
+
+# Signing material
+*.jks
+*.keystore
+
+# Tool output
+.invariex/
+.codehawk/
