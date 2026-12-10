@@ -36,7 +36,16 @@ The tests cover activity recreation, a slow share provider, competing text share
 
 ## Signed release builds
 
-For a local signed build, create `keystore.properties` in the repo root (it is git-ignored) with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run:
+For a local signed build, place the JKS in `app/` and create `keystore.properties` in the repo root (it is git-ignored). Set `storeFile` to a path relative to the `app` module, for example:
+
+```properties
+storeFile=release-key.jks
+storePassword=replace-with-store-password
+keyAlias=replace-with-key-alias
+keyPassword=replace-with-key-password
+```
+
+Then run:
 
 ```sh
 ./gradlew assembleFossRelease
