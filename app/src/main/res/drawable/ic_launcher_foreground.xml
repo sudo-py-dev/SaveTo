@@ -5,20 +5,9 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M 54,34 L 54,60"
-        android:strokeWidth="5"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round"/>
+        android:fillColor="#8DDCFF"
+        android:pathData="M50,30 L58,30 L58,45 L65,45 L54,61 L43,45 L50,45 Z" />
     <path
-        android:pathData="M 44,50 L 54,60 L 64,50"
-        android:strokeWidth="5"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"/>
-    <path
-        android:pathData="M 34,62 L 34,70 C 34,72.2 35.8,74 38,74 L 70,74 C 72.2,74 74,72.2 74,70 L 74,62"
-        android:strokeWidth="5"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"/>
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,56 L42,56 L42,63 L66,63 L66,56 L76,56 L76,73 Q76,78 71,78 L37,78 Q32,78 32,73 Z" />
 </vector>
