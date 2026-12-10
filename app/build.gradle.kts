@@ -35,7 +35,7 @@ android {
     defaultConfig {
         applicationId = "com.save.to"
         minSdk = 23
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 3
         versionName = "1.2"
     }
