@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-10
+
 ### Added
 
 - Arabic translations for share and save dialogs.
