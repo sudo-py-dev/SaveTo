@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Require Android 7.0 (API 24) or later, matching AndroidX Core 1.20.0.
+
 ## 1.3.0 - 2026-12-10
 
 ### Added
