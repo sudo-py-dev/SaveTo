@@ -34,7 +34,7 @@ android {
 
     defaultConfig {
         applicationId = "com.save.to"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 4
         versionName = "1.3.0"
@@ -94,7 +94,7 @@ android {
 
 dependencies {
     implementation("androidx.activity:activity-ktx:1.13.0")
-    implementation("androidx.core:core:1.19.1")
+    implementation("androidx.core:core:1.20.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     testImplementation("junit:junit:4.13.2")

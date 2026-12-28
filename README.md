@@ -12,7 +12,7 @@
   <a href="https://github.com/sudo-py-dev/SaveTo/actions/workflows/ci.yml"><img src="https://github.com/sudo-py-dev/SaveTo/actions/workflows/ci.yml/badge.svg" alt="Android CI" /></a>
   <a href="https://github.com/sudo-py-dev/SaveTo/releases/latest"><img src="https://img.shields.io/github/v/release/sudo-py-dev/SaveTo?logo=github" alt="Latest GitHub release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-orange.svg" alt="Apache 2.0 license" /></a>
-  <img src="https://img.shields.io/badge/Android-6.0%2B-brightgreen.svg?logo=android" alt="Android 6.0 or newer" />
+  <img src="https://img.shields.io/badge/Android-7.0%2B-brightgreen.svg?logo=android" alt="Android 7.0 or newer" />
 </p>
 
 ## Install
@@ -44,7 +44,7 @@ To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Build and test
 
-Use JDK 17 and Android SDK 37. SaveTo supports Android 6.0 (API 23) and later and targets Android 17 (API 37).
+Use JDK 17 and Android SDK 37. SaveTo supports Android 7.0 (API 24) and later and targets Android 17 (API 37).
 
 ```sh
 ./check.sh                        # Same checks as CI: guard, tests, lint, debug build
